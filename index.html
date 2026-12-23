@@ -1,0 +1,31 @@
+# merry_christmas.py
+# 🎄 Season's greetings from the A-Team
+
+import random
+import time
+
+TEAM = "A-Team"
+YEAR = 2026
+
+WISHES = [
+    "Merry Christmas! Thank you for a year of great work.",
+    "Wishing you rest, joy, and time with the people you love.",
+    "Proud of what we shipped together. Enjoy the break!",
+    "No merge conflicts, no pager alerts. Happy holidays!",
+]
+
+def draw_tree(height: int = 7) -> None:
+    for i in range(height):
+        print(" " * (height - i) + "*" * (2 * i + 1))
+    print(" " * height + "|")
+
+def main() -> None:
+    draw_tree()
+    print(f"\nMerry Christmas, {TEAM}! ({YEAR})\n")
+    for line in random.sample(WISHES, k=len(WISHES)):
+        print(f"  - {line}")
+        time.sleep(0.6)
+    print(f"\nSee you in {YEAR + 1}. git push --holiday-cheer origin main")
+
+if __name__ == "__main__":
+    main()
